@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Journey — Kavya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fffafc;--card:#ffffffcc;--accent:#ff5c8a;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#fffafc 0%, #fff 60%); color:#222;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    header{display:flex;align-items:center;gap:16px;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .heart{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9cc6);display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:700;box-shadow:0 14px 30px rgba(255,92,138,.12)}
+    h1{font-family:'Great Vibes',cursive;font-size:40px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    .landing{min-height:58vh;display:flex;align-items:center;justify-content:center;padding:26px 10px;position:relative}
+    .intro-card{background:var(--card);backdrop-filter:blur(6px);border-radius:16px;padding:22px;max-width:860px;box-shadow:0 20px 40px rgba(129,61,89,0.06);text-align:center}
+    .intro-card h2{font-family:'Great Vibes';font-size:34px;margin:0}
+    .intro-card p{color:var(--muted);margin-top:10px}
+    .controls{margin-top:16px;display:flex;gap:12px;justify-content:center}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-pink{background:linear-gradient(90deg,var(--accent),#ff8fb0);color:white}
+    .btn-soft{background:transparent;border:1px solid #ffd7e5}
+
+    .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+    .memories{padding:28px 0}
+    .timeline{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+    .card{min-width:240px;background:var(--card);padding:12px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.05);scroll-snap-align:start}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h3{margin:8px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    .letter{padding:26px 0;display:flex;gap:20px;align-items:flex-start}
+    .letter .letter-box{flex:1;background:linear-gradient(180deg,#fff,#fff7fb);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(120,80,100,.05);min-height:220px}
+    .typed{font-family:'Great Vibes',cursive;font-size:20px;color:#3b1b2b;min-height:140px;line-height:1.5}
+    .side{width:320px}
+
+    .proposal{padding:28px 0;text-align:center}
+    .stage{display:inline-block;padding:22px;border-radius:14px;background:var(--card);box-shadow:0 10px 34px rgba(140,60,80,.05)}
+    .avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(180deg,#ffeef6,#ffdbe8);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:48px}
+    .proposal p{margin:8px 0 14px;color:var(--muted)}
+    .action-buttons{display:flex;gap:12px;justify-content:center}
+
+    footer{padding:24px 0;text-align:center;color:var(--muted)}
+
+    #confetti-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+    @media(min-width:880px){
+      .letter{align-items:flex-start}
+      .letter .letter-box{flex-basis:60%}
+      .side{flex-basis:40%}
+    }
+    @media(max-width:879px){
+      h1{font-size:34px}
+      .landing{min-height:52vh}
+      .timeline{gap:12px}
+      .card img{height:140px}
+      .letter{flex-direction:column}
+      .side{width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important}
+    }
+
+    /* small heart shape css */
+    .heart-shape{position:absolute;width:16px;height:16px;transform:rotate(-45deg);background:var(--accent);border-radius:4px 4px 0 0}
+    .heart-shape:before,.heart-shape:after{content:'';position:absolute;background:var(--accent);border-radius:50%}
+    .heart-shape:before{width:16px;height:16px;left:0;top:-8px}
+    .heart-shape:after{width:16px;height:16px;left:8px;top:0}
+  </style>
+</head>
+<body>
+  <div id="confetti-canvas" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="heart">❤</div>
+        <div>
+          <h1>For Kavya</h1>
+          <p class="lead">A small website made with all my love — Mahesh</p>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <button class="btn btn-soft" id="play-music-btn">Play music</button>
+        <button class="btn btn-pink" id="replay-btn">Replay</button>
+      </div>
+    </header>
+
+    <!-- Landing -->
+    <section class="landing">
+      <div class="intro-card" id="intro-card">
+        <h2>Hey my Wife — Kavya ❤️</h2>
+        <p>There's a small journey I made to tell you how much you mean to me. Scroll down and relive our memories with me.</p>
+        <div class="controls">
+          <button class="btn btn-pink" id="start-btn">Open the love story</button>
+          <button class="btn btn-soft" id="skip-btn">Just show me the proposal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories -->
+    <!--<section class="memories">
+      <h2 style="font-family:'Great Vibes'">Our Memories</h2>
+      <div class="timeline" id="timeline" aria-label="memories timeline">
+        <div class="card">
+          <img data-src="nlr.jpg" loading="lazy" alt="memory 1" class="lazy">
+          <h3>Sept 29th, 2025</h3>
+          <p>The day we can't forgot in our memories ✨</p>
+        </div>
+        <div class="card">
+          <img data-src="papa.jpg" loading="lazy" alt="memory 2" class="lazy">
+          <h3>First Photo as DP</h3>
+          <p>The little moment you asked to set your photo — felt like a home ❤️</p>
+        </div>
+        <div class="card">
+          <img data-src="us.jpg" loading="lazy" alt="memory 3" class="lazy">
+          <h3>Memorable Day</h3>
+          <p>Even when we missed each other, you were on my mind all day.</p>
+        </div>
+        <div class="card">
+          <img data-src="IMG-20251028-WA0009.jpg" loading="lazy" alt="memory 4" class="lazy">
+          <h3>First Photo Smile</h3>
+          <p>The day I wanted to surprise you — your smile means the world.</p>
+        </div>
+      </div>
+    </section>-->
+
+    <!-- Letter -->
+    <section class="letter">
+      <div class="letter-box" id="letter-box">
+        <h2 style="font-family:'Great Vibes'">My Letter</h2>
+        <div class="typed" id="typed-en" aria-live="polite"></div>
+      </div>
+
+      <div class="side">
+        <h3 style="margin-top:0">A few quick notes</h3>
+        <p class="small">Touch an image to enlarge. The site is responsive — preview it on your phone too.</p>
+        <div style="height:12px"></div>
+        <img data-src="sonu.jpg" alt="portrait" class="lazy" style="width:100%;border-radius:12px;object-fit:cover">
+      </div>
+    </section>
+
+    <!-- Proposal -->
+    <section class="proposal">
+      <div class="stage">
+        <div class="avatar" id="avatar">💍</div>
+        <h2 id="proposal-title">Will you marry me?</h2>
+        <p>I want to spend my whole life with you. Say yes and make me the happiest man alive.</p>
+        <div class="action-buttons">
+          <button class="btn btn-pink" id="yes-btn">Yes 💕</button>
+          <button class="btn btn-soft" id="no-btn">Not yet</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Forever yours — Mahesh 💖</p>
+    </footer>
+  </div>
+
+  <audio id="bg-music" loop src="Forever Begins Here.mp3"></audio>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+  // All DOM queries and event wiring run after DOMContentLoaded
+  document.addEventListener('DOMContentLoaded', () => {
+
+    /* ---------- TEXT (English letter) ---------- */
+    const letterEn = `My Wife Kavya, ❤️
+
+The reason I’m writing this letter is you. Every time I write your name, my heart skips a beat — because you’re not just a name in my life, you’re a feeling. 💫
+
+On January 1st, 2025, exactly at midnight, I asked you — “Will you marry me?” and within a second, you said “Yes.” That single word changed my world completely. From that moment, everything in my life became new. 🌙✨
+
+That same day, you asked me, “Can I set my photo as your Instagram DP?” That moment felt so special to me — it didn’t feel like a small request, it felt like a wife asking her husband for something close to her heart. From that moment, I felt like I truly had a family. 💑
+
+Mid-January gave me countless memories — it was the first stage of my love. I once believed love would never come into my life, but then you came and added magic to it. You gave my life color, meaning, and emotion. 🌈❤️
+
+On February 14th — Valentine’s Day — I missed you so much. Every place was filled with couples meeting, but I couldn’t meet you. I couldn’t give you time, and for that, I’m truly sorry. 💔 But even though I wasn’t with you, my heart was full of your thoughts all day.
+
+Then came March 10th — your birthday. I wanted so badly to surprise you and see that beautiful smile on your face. 🎂💖
+But things didn’t go as planned, and I couldn’t celebrate with you. Still, my heart was filled with love and blessings for you that day.
+
+We’ve had our fights, our misunderstandings — but even when I stayed silent with my ego, you always came forward first and said, “It’s my fault.” That kindness, that patience, that love — it changed me. It made me a better person. 🥺💞
+
+You’ve taught me what real love means. Love isn’t just words — it’s a promise from the heart, and you’ve shown me that promise every single day. 🤍
+
+Since the day I met you, my life has changed. Talking to you, hearing your voice, seeing your smile — it all gives me peace. ☁️
+I’m proud to have you in my life. You are the most important person to me — my mind, my heart, my soul — they all belong to you. 💓
+
+I can’t imagine even a single moment without you. I’m here to love you, to respect you, and to hold your hand for a lifetime. 💍
+
+Forever yours,
+Mahesh 💖`;
+
+    /* ---------- helpers (avoid inline regex literals) ---------- */
+    const nl2br = str => str.split('\n').map(s => s.replace(/\s+$/,'')).join('<br>');
+    function typeTo(el, text, speed = 16) {
+      el.innerHTML = '';
+      const chunkSize = (navigator.deviceMemory && navigator.deviceMemory < 2) ? 6 : 1;
+      let i = 0;
+      function step() {
+        const end = Math.min(i + chunkSize, text.length);
+        const slice = text.slice(i, end);
+        // convert newline characters to <br> safely
+        el.innerHTML += slice.split('\n').join('<br>');
+        i = end;
+        if (i < text.length) setTimeout(step, speed * chunkSize);
+      }
+      step();
+    }
+
+    /* ---------- lazy-load images ---------- */
+    function initLazy() {
+      const lazyImgs = document.querySelectorAll('img.lazy');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            if (img.dataset.src) img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            io.unobserve(img);
+          }
+        });
+      }, { rootMargin: '200px' });
+      lazyImgs.forEach(i => io.observe(i));
+    }
+
+    /* ---------- hearts (GPU-friendly) ---------- */
+    function spawnHearts(count = 12) {
+      const container = document.getElementById('hearts');
+      if (!container) return;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart-shape';
+        const size = 10 + Math.random() * 22;
+        h.style.width = size + 'px';
+        h.style.height = size + 'px';
+        h.style.left = (Math.random() * 100) + '%';
+        h.style.top = (-10 - Math.random() * 20) + '%';
+        h.style.opacity = (Math.random() * 0.7 + 0.25).toFixed(2);
+        container.appendChild(h);
+        gsap.to(h, {
+          y: '+=120vh',
+          x: Math.random() * 40 - 20,
+          rotation: Math.random() * 180,
+          duration: 6 + Math.random() * 4,
+          ease: 'power1.out',
+          onComplete: () => h.remove()
+        });
+      }
+    }
+    spawnHearts(20);
+    setInterval(() => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) spawnHearts(6);
+    }, 4200);
+
+    /* ---------- timeline reveal ---------- */
+    const cardEls = document.querySelectorAll('.card');
+    const timelineObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          gsap.fromTo(entry.target, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
+          timelineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.22 });
+    cardEls.forEach(c => timelineObserver.observe(c));
+
+    /* ---------- typed letter ---------- */
+    const typedEl = document.getElementById('typed-en');
+    // start typing when letter area is visible
+    const letterSection = document.querySelector('.letter');
+    if (letterSection && typedEl) {
+      const letterObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            typeTo(typedEl, letterEn, 14);
+            letterObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      letterObserver.observe(letterSection);
+    } else if (typedEl) {
+      // fallback: start immediately
+      typeTo(typedEl, letterEn, 14);
+    }
+
+    /* ---------- proposal confetti + interactions ---------- */
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const avatar = document.getElementById('avatar');
+    const confettiCanvas = document.getElementById('confetti-canvas');
+
+    if (yesBtn) {
+      yesBtn.addEventListener('click', () => {
+        // run confetti without blocking
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(() => confetti.create(confettiCanvas, { resize: true, useWorker: true })({ particleCount: 180, spread: 140, origin: { y: 0.45 } }));
+        } else {
+          confetti.create(confettiCanvas, { resize: true, useWorker: true })({ particleCount: 180, spread: 140, origin: { y: 0.45 } });
+        }
+        yesBtn.disabled = true;
+        yesBtn.innerText = 'She said YES 💕';
+        if (avatar) gsap.fromTo(avatar, { scale: 0.7 }, { scale: 1, duration: 0.5, repeat: 1, yoyo: true });
+      });
+    }
+    if (noBtn) {
+      noBtn.addEventListener('click', () => {
+        if (avatar) gsap.to(avatar, { rotation: -10, duration: 0.3, yoyo: true, repeat: 1 });
+        alert("It's okay — maybe try again later with a small extra surprise 😉");
+      });
+    }
+
+    /* ---------- buttons & controls ---------- */
+    const startBtn = document.getElementById('start-btn');
+    const skipBtn = document.getElementById('skip-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const playMusicBtn = document.getElementById('play-music-btn');
+    const bgMusic = document.getElementById('bg-music');
+
+    if (startBtn) startBtn.addEventListener('click', () => document.querySelector('.memories').scrollIntoView({ behavior: 'smooth' }));
+    if (skipBtn) skipBtn.addEventListener('click', () => document.querySelector('.proposal').scrollIntoView({ behavior: 'smooth' }));
+    if (replayBtn) replayBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); spawnHearts(22); });
+    if (playMusicBtn && bgMusic) {
+      playMusicBtn.addEventListener('click', () => {
+        try {
+          if (bgMusic.paused) { bgMusic.play(); playMusicBtn.innerText = 'Pause music'; }
+          else { bgMusic.pause(); playMusicBtn.innerText = 'Play music'; }
+        } catch (e) { /* Autoplay policy might block; ignore */ }
+      });
+    }
+
+    /* ---------- lazy init ---------- */
+    if ('requestIdleCallback' in window) requestIdleCallback(initLazy); else setTimeout(initLazy, 500);
+
+    /* ---------- image click to open bigger ---------- */
+    document.addEventListener('click', e => {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.closest('.card')) {
+        const url = t.src || t.dataset.src;
+        if (url) window.open(url, '_blank');
+      }
+    });
+
+  }); // DOMContentLoaded end
+  </script>
+</body>
+</html>
